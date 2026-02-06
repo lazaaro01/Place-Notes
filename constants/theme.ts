@@ -1,53 +1,56 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
-
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+export const lightTheme = {
+  colors: {
+    primary: "#6366f1", // Indigo 500
+    primaryDark: "#4338ca",
+    secondary: "#ec4899", // Pink 500
+    background: "#f8fafc", // Slate 50
+    surface: "#ffffff",
+    text: "#0f172a", // Slate 900
+    textSecondary: "#64748b", // Slate 500
+    border: "#e2e8f0",
+    success: "#22c55e",
+    warning: "#f59e0b",
+    error: "#ef4444",
+    cardMap: "rgba(255, 255, 255, 0.9)",
   },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+  spacing: {
+    xs: "4px",
+    sm: "8px",
+    md: "16px",
+    lg: "24px",
+    xl: "32px",
   },
+  borderRadius: {
+    sm: "8px",
+    md: "12px",
+    lg: "16px",
+    xl: "24px",
+    round: "9999px",
+  },
+  dark: false,
 };
 
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+export const darkTheme = {
+  colors: {
+    primary: "#818cf8", // Indigo 400
+    primaryDark: "#6366f1",
+    secondary: "#f472b6", // Pink 400
+    background: "#0f172a", // Slate 900
+    surface: "#1e293b", // Slate 800
+    text: "#f8fafc", // Slate 50
+    textSecondary: "#94a3b8", // Slate 400
+    border: "#334155", // Slate 700
+    success: "#4ade80",
+    warning: "#fbbf24",
+    error: "#f87171",
+    cardMap: "rgba(30, 41, 59, 0.9)",
   },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
+  spacing: lightTheme.spacing,
+  borderRadius: lightTheme.borderRadius,
+  dark: true,
+};
+
+export type ThemeType = typeof lightTheme;
+
+// Default export for backwards compatibility
+export const theme = lightTheme;
